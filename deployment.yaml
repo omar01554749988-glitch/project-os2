@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: os2-task-manager
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: os2-task-manager
+  template:
+    metadata:
+      labels:
+        app: os2-task-manager
+    spec:
+      containers:
+        - name: os2-task-manager
+          image: yousefmohamed201/os2-task-manager:v1
+          ports:
+            - containerPort: 80
